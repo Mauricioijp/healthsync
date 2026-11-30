@@ -58,6 +58,20 @@ public class AppointmentServiceImplTest {
             assertEquals(appointmentId, result.getIdapp());
             verify(appointmentRepository, times(1)).findById(appointmentId);
         }
+
+        @Test
+        void shouldReturnNullWhenIdDoesNotExist() {
+            // Arrange
+            Integer appointmentId = 1;
+            when(appointmentRepository.findById(appointmentId)).thenReturn(Optional.empty());
+
+            // Act
+            AppointmentEntity result = appointmentService.getAppointmentById(appointmentId);
+
+            // Assert
+            assertNull(result);
+            verify(appointmentRepository, times(1)).findById(appointmentId);
+        }
     }
 
     @Test
