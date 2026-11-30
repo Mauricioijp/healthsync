@@ -1,8 +1,30 @@
 package appointments.service.impl;
 
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
 
+import java.util.Optional;
+
+import org.hibernate.validator.constraints.pl.NIP;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import appointments.entity.AppointmentEntity;
+import appointments.repository.AppointmentRepository;
+
+@ExtendWith(MockitoExtension.class)
 public class AppointmentServiceImplTest {
+    @InjectMocks
+    private AppointmentServiceImpl appointmentService;
+
+    @Mock
+    private AppointmentRepository appointmentRepository;
+
     @Test
     void testCreateAppointment() {
 
@@ -16,6 +38,26 @@ public class AppointmentServiceImplTest {
     @Test
     void testGetAllAppointments() {
 
+    }
+
+    @Nested
+    class GetAppointmentByIdTests {
+        @Test
+        void shouldReturnAppointmentWhenIdExists() {
+            // Arrange
+            Integer appointmentId = 1;
+            AppointmentEntity appointment = new AppointmentEntity();
+            appointment.setIdapp(appointmentId);
+            when(appointmentRepository.findById(appointmentId)).thenReturn(Optional.of(appointment));
+
+            // Act
+            AppointmentEntity result = appointmentService.getAppointmentById(appointmentId);
+
+            // Assert
+            assertNotNull(result);
+            assertEquals(appointmentId, result.getIdapp());
+            verify(appointmentRepository, times(1)).findById(appointmentId);
+        }
     }
 
     @Test
