@@ -75,12 +75,7 @@ public class AppointmentServiceImplTest {
     }
 
     @Test
-    void testGetAppointmentById() {
-
-    }
-
-    @Test
-    void testUpdateAppointment() {
+    void UpdateAppointmentTests() {
 
     }
 }

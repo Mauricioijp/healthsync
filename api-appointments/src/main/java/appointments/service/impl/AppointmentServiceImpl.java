@@ -32,7 +32,16 @@ public class AppointmentServiceImpl implements AppointmentService {
 
     @Override
     public AppointmentEntity updateAppointment(Integer id, AppointmentEntity appointment) {
-        return appointmentRepository.save(appointment);
+        AppointmentEntity existingAppointment = appointmentRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Appointment not found"));
+
+        existingAppointment.setPatientid(appointment.getPatientid());
+        existingAppointment.setMedicalrecordnumber(appointment.getMedicalrecordnumber());
+        existingAppointment.setNationalid(appointment.getNationalid());
+        existingAppointment.setDoctor(appointment.getDoctor());
+        existingAppointment.setDate(appointment.getDate());
+        existingAppointment.setState(appointment.getState());
+        return appointmentRepository.save(existingAppointment);
     }
 
     @Override
