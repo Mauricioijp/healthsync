@@ -41,6 +41,7 @@ public class AppointmentServiceImpl implements AppointmentService {
         existingAppointment.setDoctor(appointment.getDoctor());
         existingAppointment.setDate(appointment.getDate());
         existingAppointment.setState(appointment.getState());
+        
         return appointmentRepository.save(existingAppointment);
     }
 

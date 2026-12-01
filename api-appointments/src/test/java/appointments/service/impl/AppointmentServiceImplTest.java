@@ -74,8 +74,29 @@ public class AppointmentServiceImplTest {
         }
     }
 
-    @Test
-    void UpdateAppointmentTests() {
+    @Nested
+    class UpdateAppointmentTests {
+        @Test
+        void shouldUpdateAppointmentWhenIdExists() {
+            // Arrange
+            Integer appointmentId = 20;
+            AppointmentEntity existingAppointment = new AppointmentEntity();
+            existingAppointment.setIdapp(appointmentId);
+            when(appointmentRepository.findById(appointmentId)).thenReturn(Optional.of(existingAppointment));
+
+            AppointmentEntity updatedAppointment = new AppointmentEntity();
+            updatedAppointment.setIdapp(appointmentId);
+
+            when(appointmentRepository.save(any(AppointmentEntity.class))).thenReturn(updatedAppointment);
+
+            // Act
+            AppointmentEntity result = appointmentService.updateAppointment(appointmentId, updatedAppointment);
+
+            // Assert
+            assertNotNull(result);
+            verify(appointmentRepository, times(1)).findById(appointmentId);
+            verify(appointmentRepository, times(1)).save(any(AppointmentEntity.class));
+        }
 
     }
 }
