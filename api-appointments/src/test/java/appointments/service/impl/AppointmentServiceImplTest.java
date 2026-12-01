@@ -25,9 +25,28 @@ public class AppointmentServiceImplTest {
     @Mock
     private AppointmentRepository appointmentRepository;
 
-    @Test
-    void testCreateAppointment() {
+    @Nested
+    class CreateAppointmentTest {
+        @Test
+        void shouldCreateAppointment() {
+            // Arrange
+            AppointmentEntity appointment = new AppointmentEntity();
+            appointment.setIdapp(20);
+            appointment.setPatientid(1);
+            appointment.setMedicalrecordnumber("MRN123");
+            appointment.setNationalid("NID456");
+            appointment.setDoctor("Dr. Smith");
+            appointment.setDate(new java.util.Date());
+            appointment.setState(1);
+            when(appointmentRepository.save(any(AppointmentEntity.class))).thenReturn(appointment);
 
+            // Act
+            AppointmentEntity result = appointmentService.createAppointment(appointment);
+
+            // Assert
+            assertNotNull(result);
+            verify(appointmentRepository, times(1)).save(any(AppointmentEntity.class));
+        }
     }
 
     @Test
