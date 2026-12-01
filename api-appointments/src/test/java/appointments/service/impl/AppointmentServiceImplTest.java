@@ -49,9 +49,27 @@ public class AppointmentServiceImplTest {
         }
     }
 
-    @Test
-    void testDeleteAppointment() {
+    @Nested
+    class DeleteAppointmentTest {
+        @Test
+        void shouldDeleteAppointment() {
+            // Arrange
+            Integer appointmentId = 20;
+            AppointmentEntity appointment = new AppointmentEntity();
+            appointment.setIdapp(appointmentId);
+            appointment.setState(1);
+            when(appointmentRepository.findById(appointmentId)).thenReturn(Optional.of(appointment));
+            when(appointmentRepository.save(any(AppointmentEntity.class))).thenReturn(appointment);
 
+
+            // Act
+            AppointmentEntity result = appointmentService.deleteAppointment(appointmentId);
+
+            // Assert
+            assertEquals(0, result.getState()); //We do not delete the appointment, we just change its state to 0
+            verify(appointmentRepository, times(1)).findById(appointmentId);
+            verify(appointmentRepository, times(1)).save(appointment);
+        }
     }
 
     @Test
