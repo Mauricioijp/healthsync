@@ -20,8 +20,6 @@ public class UserService {
 
 
     public UserEntity validarUsuario(String user, String token) {
-        log.info("Mensaje del service del front");
-        System.out.println("Mensaje del service del front");
         return userRepository.validarUsuario(user, token);
     }
 

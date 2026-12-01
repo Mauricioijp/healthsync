@@ -43,7 +43,7 @@ public class UserRepository {
         System.out.println("Mensaje del repository del front");
         ResponseEntity<UserEntity> response = restTemplate.exchange(
                 uriRestApiUsers + "/" + user, HttpMethod.GET, authEntity(token, null), UserEntity.class);
-        System.out.println("Usuario obtenido: " + response.getBody());
+        System.out.println("User: " + response.getBody());
         return response.getBody();
     }
 
@@ -52,7 +52,7 @@ public class UserRepository {
         System.out.println("Mensaje del obtenerToken del front");
         try {
             ResponseEntity<Void> response = restTemplate.postForEntity(uriRestApiSecurity, credenciales, Void.class);
-            System.out.println("Token obtenido: " + response.getHeaders().getFirst("Authorization"));
+            System.out.println("Token: " + response.getHeaders().getFirst("Authorization"));
             return response.getHeaders().getFirst("Authorization");
         } catch (HttpClientErrorException.Unauthorized e) {
             return null;

@@ -29,7 +29,7 @@ public class UserController {
         List<Map<String,Object>> usersList =
             userService.listUsers();
 
-        log.info("Usuarios obtenidos: " + usersList);
+        log.info("Users: " + usersList);
 
         mv.addObject("usersList", usersList);
 

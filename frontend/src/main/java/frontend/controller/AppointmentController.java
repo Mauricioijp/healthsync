@@ -33,7 +33,7 @@ public class AppointmentController {
         List<AppointmentEntity> appointments =
             appointmentService.listAppointments(token);
 
-        log.info("Citas obtenidas: " + appointments);
+        log.info("Appointments: " + appointments);
 
         mv.addObject("appointmentsList", appointments);
 
