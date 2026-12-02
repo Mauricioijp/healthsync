@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.hibernate.validator.constraints.pl.NIP;
@@ -13,6 +14,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.boot.context.properties.NestedConfigurationProperty;
 
 import appointments.entity.AppointmentEntity;
 import appointments.repository.AppointmentRepository;
@@ -72,10 +74,36 @@ public class AppointmentServiceImplTest {
         }
     }
 
-    @Test
-    void testGetAllAppointments() {
+    @Nested
+    class GetAllAppointmentsTest {
 
+        @Test
+        void shouldReturnAllAppointments() {
+
+            // Arrange
+            AppointmentEntity appointment1 = new AppointmentEntity();
+            appointment1.setIdapp(1);
+
+            AppointmentEntity appointment2 = new AppointmentEntity();
+            appointment2.setIdapp(2);
+
+            List<AppointmentEntity> appointments = List.of(appointment1, appointment2);
+
+            when(appointmentRepository.findAll()).thenReturn(appointments);
+
+            // Act
+            List<AppointmentEntity> result = appointmentService.getAllAppointments();
+
+            // Assert
+            assertNotNull(result);
+            assertEquals(2, result.size());
+            assertEquals(1, result.get(0).getIdapp());
+            assertEquals(2, result.get(1).getIdapp());
+
+            verify(appointmentRepository, times(1)).findAll();
+        }
     }
+
 
     @Nested
     class GetAppointmentByIdTests {
