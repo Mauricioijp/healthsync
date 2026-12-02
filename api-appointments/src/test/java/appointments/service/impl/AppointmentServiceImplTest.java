@@ -7,14 +7,12 @@ import static org.mockito.Mockito.*;
 import java.util.List;
 import java.util.Optional;
 
-import org.hibernate.validator.constraints.pl.NIP;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.context.properties.NestedConfigurationProperty;
 
 import appointments.entity.AppointmentEntity;
 import appointments.repository.AppointmentRepository;
