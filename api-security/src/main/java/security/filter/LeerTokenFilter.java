@@ -18,8 +18,6 @@ public class LeerTokenFilter extends GenericFilter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
-        
-        System.out.println("LeerTokenFilter/doFilter");
         Authentication auth = JwtUtil.leerToken((HttpServletRequest) request);
         SecurityContextHolder.getContext().setAuthentication(auth);
         chain.doFilter(request, response);
