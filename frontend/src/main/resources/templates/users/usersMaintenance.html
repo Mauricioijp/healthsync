@@ -122,14 +122,14 @@
 </head>
 <body>
   <header>
-    <h1>Panel de mantenimiento de usuarios</h1>
+    <h1>User Maintenance Panel</h1>
     <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
-      <a th:href="@{/index}" class="button-link">Regresar a inicio</a>
+      <a th:href="@{/index}" class="button-link">Return to Home</a>
     </div>
   </header>
   <main class="container">
       <section class="card">
-      <h2>Lista de usuarios</h2>
+      <h2>User list</h2>
       <form th:action="@{/usersMaintenance}" method="get"></form>
       <table>
         <thead>
@@ -145,7 +145,7 @@
         </thead>
         <tbody>
           <tr th:if="${#lists.isEmpty(usersList)}">
-            <td colspan="11">No hay usuarios registrados.</td>
+            <td colspan="11">No user registered.</td>
           </tr>
           <tr th:each="user : ${usersList}">
             <td th:text="${user.userid}">1</td>
@@ -155,15 +155,15 @@
             <td th:text="${user.photo}"></td>
             <td th:text="${user.role}"></td>
             <td class="table-actions">
-              <a th:href="@{/users/update/{id}(id=${user.id})}" class="button-link">Editar</a>
+              <a th:href="@{/users/update/{id}(id=${user.id})}" class="button-link">Edit</a>
               <form th:action="@{/users/delete/{id}(id=${user.id})}" method="post" style="display:inline;">
-                <button type="submit" class="delete">Eliminar</button>
+                <button type="submit" class="delete">Delete</button>
               </form>
             </td>
           </tr>
         </tbody>
       </table>
-      <h3><a th:href="@{'--'}" class="button-link">Nuevo Usuario</a></h3>
+      <h3><a th:href="@{'--'}" class="button-link">New User</a></h3>
     </section>
   </main>
 </body>

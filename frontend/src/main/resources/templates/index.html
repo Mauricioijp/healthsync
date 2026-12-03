@@ -13,10 +13,10 @@
 <body>
 <div class="container py-5">
 	<div class="text-center mb-4">
-		<h1>Bienvenido</h1>
-		<p class="text-muted">Elija una de las siguientes secciones</p>
+		<h1>Welcome</h1>
+		<p class="text-muted">Choose one of the following sections</p>
 		<form th:action="@{/logout}" method="post">
-			<button type="submit" class="btn btn-outline-danger">Cerrar sesión</button>
+			<button type="submit" class="btn btn-outline-danger">Logout</button>
 		</form>
 	</div>
 
@@ -27,8 +27,8 @@
 			<a th:href="@{/patientsMaintenance}" class="text-decoration-none text-dark">
 				<div class="card card-hover h-100">
 					<div class="card-body text-center">
-						<h5 class="card-title">Pacientes</h5>
-						<p class="card-text">Gestionar información de pacientes.</p>
+						<h5 class="card-title">Patients</h5>
+						<p class="card-text">Manage patient information.</p>
 					</div>
 				</div>
 			</a>
@@ -38,8 +38,8 @@
 			<a th:href="@{/appointmentsMaintenance}" class="text-decoration-none text-dark">
 				<div class="card card-hover h-100">
 					<div class="card-body text-center">
-						<h5 class="card-title">Citas Médicas</h5>
-						<p class="card-text">Programar y revisar citas médicas.</p>
+						<h5 class="card-title">Appointments</h5>
+						<p class="card-text">Schedule and review medical appointments.</p>
 					</div>
 				</div>
 			</a>
@@ -58,7 +58,7 @@
 	</div> -->
 
 	<div class="text-center mt-5 text-muted small">
-		<p>Proyecto - Backend</p>
+		<p>HealthSync</p>
 	</div>
 	
 </div>

@@ -161,15 +161,15 @@
             <td th:text="${usuarios.birthDate}"></td>
             <td th:text="${usuarios.phone}"></td>
             <td class="table-actions">
-              <a th:href="@{/patients/edit/{id}(id=${usuarios.id})}" class="button-link">Editar</a>
+              <a th:href="@{/patients/edit/{id}(id=${usuarios.id})}" class="button-link">Edit</a>
               <form th:action="@{/patients/delete/{id}(id=${usuarios.id})}" method="post" style="display:inline;">
-                <button type="submit" class="delete">Eliminar</button>
+                <button type="submit" class="delete">Delete</button>
               </form>
             </td>
           </tr>
         </tbody>
       </table>
-      <h3><a th:href="@{'/patients/newPatientForm'}" class="button-link">Nuevo Usuario</a></h3>
+      <h3><a th:href="@{'/patients/newPatientForm'}" class="button-link">New Patient</a></h3>
     </section>
   </main>
 </body>
