@@ -84,13 +84,26 @@ public class PatientServiceImplTest {
         }
     }
 
-    @Test
-    void testGetAllPatients() {
+    @Nested
+    class GetAllPatientsTest {
 
+        @Test
+        void shouldReturnAllPatients() {
+            // Arrange
+            when(patientRepository.findAll()).thenReturn(java.util.Arrays.asList(new PatientEntity(), new PatientEntity()));
+
+            // Act
+            java.util.List<PatientEntity> result = patientService.getAllPatients();
+
+            // Assert
+            assertNotNull(result);
+            assertEquals(2, result.size());
+            verify(patientRepository, times(1)).findAll();
+        }
     }
 
     @Nested
-    class testGetPatientById {
+    class GetPatientByIdTest {
 
         @Test
         void shouldReturnPatientWhenIdExists() {
